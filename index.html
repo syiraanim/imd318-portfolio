@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<!-- IMD318 Personal Resume Website | Replace every [PLACEHOLDER] with your own details -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Personal resume website of Nur Insyirah Hanim Binti Khairy">
+  <meta name="theme-color" content="#6b2c4f">
+
+  <!-- Link preview card (shown when the link is shared on WhatsApp, Instagram, etc.).
+       These links must be full web addresses (GitHub username: syiraanim). -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Nur Insyirah Hanim Binti Khairy | Resume">
+  <meta property="og:description" content="Diploma in Information Management student at UiTM Segamat. View my experience, skills and gallery.">
+  <meta property="og:image" content="https://syiraanim.github.io/imd318-portfolio/images/preview.jpg">
+  <meta property="og:url" content="https://syiraanim.github.io/imd318-portfolio/">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Nur Insyirah Hanim Binti Khairy | Resume</title>
+  <!-- Fonts: Source Serif 4 for headings, Source Sans 3 for body (fallbacks included) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&family=Source+Serif+4:wght@600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <!-- Apply the saved light/dark choice early so the page does not flash -->
+  <script>
+    try { if (localStorage.getItem("theme") === "dark") { document.documentElement.setAttribute("data-theme", "dark"); } } catch (e) {}
+    // Show the welcome screen only once per visit
+    try { if (sessionStorage.getItem("welcomed")) { document.documentElement.classList.add("no-welcome"); } else { sessionStorage.setItem("welcomed", "yes"); } } catch (e) {}
+  </script>
+</head>
+<body>
+
+  <!-- Welcome screen: a rose blooms and your name appears. Click it to skip -->
+  <div class="welcome" id="welcome" aria-hidden="true">
+    <div class="welcome-rose"><span></span></div>
+    <p class="welcome-hi">Welcome</p>
+    <p class="welcome-name">Nur Insyirah Hanim</p>
+  </div>
+
+  <!-- Scroll progress bar -->
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
+  <!-- Back-to-top button -->
+  <a href="#top" class="to-top" id="to-top" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </a>
+
+  <!-- Decorative blooming roses in the background (hidden from screen readers) -->
+  <div class="roses" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <!-- ===== SIDEBAR: identity, navigation, contact ===== -->
+  <header class="sidebar">
+    <!-- Profile photo: save your picture as images/profile.jpg. Until then, your initials show instead -->
+    <div class="avatar">
+      <span aria-hidden="true">NH</span>
+      <img src="images/profile.jpg" alt="Photo of Nur Insyirah Hanim" onerror="this.remove()">
+    </div>
+    <h1>Nur Insyirah Hanim Binti Khairy</h1>
+    <p class="title">Diploma in Information Management Student, UiTM Segamat</p>
+
+    <!-- Search: type a word (e.g. baking, Segamat, coding) and press the button to jump to it -->
+    <form class="search" id="search-form" role="search">
+      <label for="search-input" class="sr-only">Search this website</label>
+      <input type="search" id="search-input" placeholder="Search..." autocomplete="off">
+      <button type="submit" aria-label="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+      </button>
+    </form>
+    <p class="search-message" id="search-message" role="status"></p>
+
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#languages">Languages</a></li>
+        <li><a href="#hobbies">Hobbies</a></li>
+        <li><a href="#music">Music</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#family">Family</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <!-- Social media icons: open your Instagram and TikTok in a new tab -->
+    <ul class="social" aria-label="Social media">
+      <li>
+        <a href="https://www.instagram.com/seiira3" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3"/><path d="M16.5 7.5h.01"/></svg>
+        </a>
+      </li>
+      <li>
+        <a href="https://www.tiktok.com/@impstrsht" target="_blank" rel="noopener" aria-label="TikTok">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 7.917v4.034a9.948 9.948 0 0 1-5-1.951v4.5a6.5 6.5 0 1 1-8-6.326v4.326a2.5 2.5 0 1 0 4 2v-11.5h4.083a6.005 6.005 0 0 0 4.917 4.917z"/></svg>
+        </a>
+      </li>
+    </ul>
+
+    <!-- Dark mode button -->
+    <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+      <span id="theme-label">Dark mode</span>
+    </button>
+  </header>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main>
+
+    <!-- Hero: first thing visitors see -->
+    <section class="hero" id="top">
+      <h2>Dedicated, confident and independent.</h2>
+      <p>Information Management student at UiTM Segamat who loves coding, communicating with people, and getting things done.</p>
+      <!-- Personal motto: write your own line here -->
+      <p class="motto">&ldquo;Small steps every day, big dreams along the way.&rdquo;</p>
+      <p class="buttons">
+        <a class="btn" href="#contact">Get in touch</a>
+        <a class="btn btn-outline" href="#experience">See my experience</a>
+      </p>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+      <h2>About me</h2>
+      <p>I am a Diploma in Information Management student at Universiti Teknologi MARA (UiTM) Segamat. I am dedicated to my work, confident when speaking with others, and independent in getting tasks done. I enjoy coding and learning new skills, and I like turning what I study in class into something I can actually build, like this website.</p>
+      <p>My internship at Pejabat Pendidikan Daerah Kota Tinggi taught me how important accuracy and organisation are when handling records, and how to work professionally in a real office. I grew up in Johor as the eldest of three siblings, which taught me responsibility and how to be independent. I am comfortable communicating in both Malay and English.</p>
+      <p>Outside of studying, I relax by baking and cooking. Trying new recipes teaches me patience and attention to detail, which I also bring to my work. I am looking for opportunities where I can apply what I have learned, keep improving, and be part of a friendly and supportive team.</p>
+    </section>
+
+    <!-- Work experience: copy the <article> block for each job, internship or project -->
+    <section id="experience" class="timeline">
+      <h2>Work experience</h2>
+      <article>
+        <h3>Intern at Pejabat Pendidikan Daerah Kota Tinggi</h3>
+        <p class="meta">Kota Tinggi, Johor | 27 July 2026 to 18 September 2026</p>
+        <ul>
+          <li>Saved and organised record files for the district education office.</li>
+          <li>Handled office records accurately as part of my diploma internship.</li>
+          <li>Built workplace communication and independent working skills.</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- Education -->
+    <section id="education" class="timeline">
+      <h2>Education</h2>
+      <!-- Listed from oldest to newest -->
+      <article>
+        <h3>Primary School</h3>
+        <p class="meta">Sekolah Kebangsaan Felda Semenchu | 2013 to 2018</p>
+        <p class="place"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg> Felda Semenchu, Kota Tinggi, Johor</p>
+      </article>
+      <article>
+        <h3>Secondary School</h3>
+        <p class="meta">Sekolah Menengah Kebangsaan Felda Semenchu | 2019 to 2023</p>
+        <p class="place"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg> Felda Semenchu, Kota Tinggi, Johor</p>
+      </article>
+      <article>
+        <h3>Diploma in Information Management</h3>
+        <p class="meta">Universiti Teknologi MARA (UiTM) Segamat | September 2024 to February 2027</p>
+        <p class="place"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg> Segamat, Johor</p>
+        <p>Current CGPA: 3.2</p>
+      </article>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+      <h2>Skills</h2>
+      <!-- Skill bars: change BOTH numbers for a skill (the percentage text and --level) to match your own confidence -->
+      <ul class="bars">
+        <li><span>Confident communication</span><span class="pct">90%</span><span class="track"><i style="--level:90%"></i></span></li>
+        <li><span>Public speaking</span><span class="pct">80%</span><span class="track"><i style="--level:80%"></i></span></li>
+        <li><span>Coding (HTML &amp; CSS)</span><span class="pct">65%</span><span class="track"><i style="--level:65%"></i></span></li>
+        <li><span>Independent working</span><span class="pct">90%</span><span class="track"><i style="--level:90%"></i></span></li>
+        <li><span>Dedication</span><span class="pct">95%</span><span class="track"><i style="--level:95%"></i></span></li>
+      </ul>
+    </section>
+
+    <!-- Languages -->
+    <section id="languages">
+      <h2>Languages</h2>
+      <dl class="pairs">
+        <dt>Malay</dt><dd>Native</dd>
+        <dt>English</dt><dd>Good (spoken and written)</dd>
+      </dl>
+    </section>
+
+    <!-- Hobbies -->
+    <section id="hobbies">
+      <h2>Hobbies and interests</h2>
+      <ul class="cards">
+        <li><h3>Baking</h3><p>Making sweet treats from scratch and trying new recipes.</p></li>
+        <li><h3>Cooking</h3><p>Preparing homemade meals and experimenting with flavours.</p></li>
+      </ul>
+    </section>
+
+        <!-- Music: two YouTube players. Visitors press play themselves (no auto-play) -->
+    <section id="music">
+      <h2>Music I love</h2>
+      <p>Two songs I keep on repeat. Press play to listen.</p>
+      <div class="songs">
+        <article class="song">
+          <h3>Away</h3>
+          <p class="artist">Aezy, TwoZ, a3</p>
+          <div class="video">
+            <iframe src="https://www.youtube-nocookie.com/embed/a_7eYEM8s48" title="Away by Aezy, TwoZ, a3 (YouTube player)" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+          </div>
+          <p class="watch"><a href="https://youtu.be/a_7eYEM8s48" target="_blank" rel="noopener">Watch on YouTube</a></p>
+        </article>
+        <article class="song">
+          <h3>Lalu Biru</h3>
+          <p class="artist">Eleanor Whisper</p>
+          <div class="video">
+            <iframe src="https://www.youtube-nocookie.com/embed/a4Pxn9toKSw" title="Lalu Biru by Eleanor Whisper (YouTube player)" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+          </div>
+          <p class="watch"><a href="https://youtu.be/a4Pxn9toKSw" target="_blank" rel="noopener">Watch on YouTube</a></p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Gallery: photos are images/gallery1.jpg to images/gallery9.jpg. Edit the alt text and captions below -->
+    <section id="gallery">
+      <h2>Gallery</h2>
+      <div class="gallery">
+        <figure>
+          <div class="photo"><button type="button" class="zoom" aria-label="View photo larger"><img src="images/gallery1.jpg" width="800" height="1067" alt="Me in a navy hijab and white top sitting beside a car at dusk" loading="lazy" onerror="this.remove()"></button></div>
+          <figcaption>Evening Out</figcaption>
+        </figure>
+        <figure>
+          <div class="photo"><button type="button" class="zoom" aria-label="View photo larger"><img src="images/gallery2.jpg" width="800" height="1422" alt="Four friends smiling around a white table in a blue and white cafe" loading="lazy" onerror="this.remove()"></button></div>
+          <figcaption>Cafe Hunting</figcaption>
+        </figure>
+        <figure>
+          <div class="photo"><button type="button" class="zoom" aria-label="View photo larger"><img src="images/gallery3.jpg" width="800" height="1422" alt="Five friends posing together in a mirror selfie in a bright corridor" loading="lazy" onerror="this.remove()"></button></div>
+          <figcaption>Mirror Selfie !!</figcaption>
+        </figure>
+        <figure>
+          <div class="photo"><button type="button" class="zoom" aria-label="View photo larger"><img src="images/gallery4.jpg" width="800" height="1067" alt="Four friends in a mirror selfie at a seaside cafe" loading="lazy" onerror="this.remove()"></button></div>
+          <figcaption>Another Mirror Selfie !!</figcaption>
+        </figure>
+        <figure>
+          <div class="photo"><button type="button" class="zoom" aria-label="View photo larger"><img src="images/gallery5.jpg" width="800" height="1067" alt="Five friends standing together on a beach at night with city lights behind" loading="lazy" onerror="this.remove()"></button></div>
+          <figcaption>Beach Night</figcaption>
+        </figure>
+        <figure>
+          <div class="photo"><button type="button" class="zoom" aria-label="View photo larger"><img src="images/gallery6.jpg" width="720" height="960" alt="Me in a black hijab smiling at a cafe table with an iced coffee" loading="lazy" onerror="this.remove()"></button></div>
+          <figcaption>Coffee Break</figcaption>
+        </figure>
+        <figure>
+          <div class="photo"><button type="button" class="zoom" aria-label="View photo larger"><img src="images/gallery7.jpg" width="800" height="1422" alt="Me standing on a beach at night in a light grey outfit with colourful lights behind" loading="lazy" onerror="this.remove()"></button></div>
+          <figcaption>Cantikssss</figcaption>
+        </figure>
+        <figure>
+          <div class="photo"><button type="button" class="zoom" aria-label="View photo larger"><img src="images/gallery8.jpg" width="800" height="1067" alt="Me and a friend in white shirts and dark jeans leaning on a car in a car park" loading="lazy" onerror="this.remove()"></button></div>
+          <figcaption>Lurveee</figcaption>
+        </figure>
+        <figure>
+          <div class="photo"><button type="button" class="zoom" aria-label="View photo larger"><img src="images/gallery9.jpg" width="1000" height="563" alt="A group of schoolmates posing in front of the school building at SMK Felda Semenchu" loading="lazy" onerror="this.remove()"></button></div>
+          <figcaption>Highschool memories at SMK Felda Semenchu</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Family: photos are images/family1.jpg and images/family2.jpg. Edit the captions and alt text below -->
+    <section id="family">
+      <h2>Family</h2>
+      <div class="gallery two">
+        <figure>
+          <div class="photo"><button type="button" class="zoom" aria-label="View photo larger"><img src="images/family1.jpg" alt="Five family members in matching maroon outfits taking a selfie under tall pine trees" loading="lazy" onerror="this.remove()"></button></div>
+          <figcaption>Family Photo</figcaption>
+        </figure>
+        <figure>
+          <div class="photo"><button type="button" class="zoom" aria-label="View photo larger"><img src="images/family2.jpg" alt="Me and my grandmother posing with peace signs in a car" loading="lazy" onerror="this.remove()"></button></div>
+          <figcaption>Lovely Grandmaaaa</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <h2>Contact</h2>
+      <address>
+        <p>Email: <a href="mailto:syiraanim@gmail.com">syiraanim@gmail.com</a></p>
+        <p>Location: Malaysia</p>
+      </address>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Nur Insyirah Hanim Binti Khairy. Built with HTML and CSS for IMD318, UiTM Segamat.</p>
+  </footer>
+
+  <!-- Photo viewer: opens when a gallery or family photo is clicked -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+    <button type="button" class="lb-btn lb-close" id="lb-close" aria-label="Close">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <button type="button" class="lb-btn lb-prev" id="lb-prev" aria-label="Previous photo">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    <figure class="lb-figure">
+      <img id="lb-img" src="" alt="">
+      <figcaption><span id="lb-cap"></span> <span class="lb-count" id="lb-count"></span></figcaption>
+    </figure>
+    <button type="button" class="lb-btn lb-next" id="lb-next" aria-label="Next photo">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+    </button>
+  </div>
+
+  <!-- Page script: search box, scroll animation, dark mode, progress bar, back-to-top, welcome screen and photo viewer. Search finds sections that contain the typed word, highlights them and scrolls to the first one -->
+  <script>
+    const form = document.getElementById("search-form");
+    const input = document.getElementById("search-input");
+    const message = document.getElementById("search-message");
+    const sections = document.querySelectorAll("main section:not(.hero)");
+
+    // Remove old highlights and message
+    function clearSearch() {
+      sections.forEach(function (section) { section.classList.remove("found"); });
+      message.textContent = "";
+    }
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();                      // stop the page from reloading
+      clearSearch();
+      const query = input.value.trim().toLowerCase();
+      if (query === "") { return; }
+
+      const matches = [];
+      sections.forEach(function (section) {
+        if (section.textContent.toLowerCase().includes(query)) {
+          section.classList.add("found");
+          matches.push(section);
+        }
+      });
+
+      if (matches.length === 0) {
+        message.textContent = "No results for \"" + input.value.trim() + "\".";
+      } else {
+        const names = matches.map(function (section) { return section.querySelector("h2").textContent; });
+        message.textContent = "Found in: " + names.join(", ");
+        matches[0].scrollIntoView();               // jump to the first match
+      }
+    });
+
+    // Clear highlights when the box is emptied
+    input.addEventListener("input", function () { if (input.value === "") { clearSearch(); } });
+
+    // ----- Sections slide in as they scroll into view -----
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!reduceMotion && "IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) { entry.target.classList.add("visible"); observer.unobserve(entry.target); }
+        });
+      }, { threshold: 0.12 });
+      sections.forEach(function (section) { section.classList.add("reveal"); observer.observe(section); });
+    }
+
+    // ----- Dark mode toggle (remembers your choice) -----
+    const toggle = document.getElementById("theme-toggle");
+    const label = document.getElementById("theme-label");
+    function showTheme() {
+      const dark = document.documentElement.getAttribute("data-theme") === "dark";
+      toggle.setAttribute("aria-pressed", dark);
+      label.textContent = dark ? "Light mode" : "Dark mode";
+    }
+    toggle.addEventListener("click", function () {
+      const dark = document.documentElement.getAttribute("data-theme") === "dark";
+      if (dark) { document.documentElement.removeAttribute("data-theme"); } else { document.documentElement.setAttribute("data-theme", "dark"); }
+      try { localStorage.setItem("theme", dark ? "light" : "dark"); } catch (e) {}
+      showTheme();
+    });
+    showTheme();
+
+    // ----- Progress bar and back-to-top button -----
+    const bar = document.getElementById("progress");
+    const toTop = document.getElementById("to-top");
+    function onScroll() {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = max > 0 ? window.scrollY / max : 0;
+      bar.style.transform = "scaleX(" + progress + ")";
+      toTop.classList.toggle("show", window.scrollY > 400);
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
+    // ----- Welcome screen: click to skip -----
+    const welcome = document.getElementById("welcome");
+    welcome.addEventListener("click", function () { welcome.classList.add("hide"); });
+
+    // ----- Photo viewer: click a photo to see it large (arrows, swipe-free: use buttons or keyboard) -----
+    const lightbox = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lb-img");
+    const lbCap = document.getElementById("lb-cap");
+    const lbCount = document.getElementById("lb-count");
+    let lbGroup = [];      // photos in the section that was clicked
+    let lbIndex = 0;       // which one is showing
+    let lbOpener = null;   // button to return focus to when closing
+
+    function showPhoto(index) {
+      lbIndex = (index + lbGroup.length) % lbGroup.length;     // wrap around at the ends
+      const img = lbGroup[lbIndex].querySelector("img");
+      lbImg.src = img.src;
+      lbImg.alt = img.alt;
+      lbCap.textContent = lbGroup[lbIndex].closest("figure").querySelector("figcaption").textContent;
+      lbCount.textContent = (lbIndex + 1) + " / " + lbGroup.length;
+    }
+    function openViewer(button) {
+      lbGroup = Array.from(button.closest("section").querySelectorAll(".zoom")).filter(function (b) { return b.querySelector("img"); });
+      lbOpener = button;
+      showPhoto(lbGroup.indexOf(button));
+      lightbox.hidden = false;
+      document.body.style.overflow = "hidden";                 // stop the page scrolling behind
+      document.getElementById("lb-close").focus();
+    }
+    function closeViewer() {
+      lightbox.hidden = true;
+      document.body.style.overflow = "";
+      if (lbOpener) { lbOpener.focus(); }
+    }
+    document.querySelectorAll(".zoom").forEach(function (button) {
+      button.addEventListener("click", function () { if (button.querySelector("img")) { openViewer(button); } });
+    });
+    document.getElementById("lb-close").addEventListener("click", closeViewer);
+    document.getElementById("lb-prev").addEventListener("click", function () { showPhoto(lbIndex - 1); });
+    document.getElementById("lb-next").addEventListener("click", function () { showPhoto(lbIndex + 1); });
+    lightbox.addEventListener("click", function (event) { if (event.target === lightbox) { closeViewer(); } });   // click the dark background to close
+    document.addEventListener("keydown", function (event) {
+      if (lightbox.hidden) { return; }
+      if (event.key === "Escape") { closeViewer(); }
+      if (event.key === "ArrowLeft") { showPhoto(lbIndex - 1); }
+      if (event.key === "ArrowRight") { showPhoto(lbIndex + 1); }
+    });
+  </script>
+</body>
+</html>
