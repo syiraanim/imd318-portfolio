@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<!-- IMD318 Personal Resume Website | Experience page -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Work experience and internship location">
+  <meta name="theme-color" content="#6b2c4f">
+  <title>Experience | Nur Insyirah Hanim Binti Khairy</title>
+  <!-- Fonts: Source Serif 4 for headings, Source Sans 3 for body, Caveat for the motto (fallbacks included) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&family=Source+Serif+4:wght@600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <!-- Apply the saved light/dark choice early so the page does not flash -->
+  <script>
+    try { if (localStorage.getItem("theme") === "dark") { document.documentElement.setAttribute("data-theme", "dark"); } } catch (e) {}
+  </script>
+</head>
+<body>
+
+  <!-- Scroll progress bar -->
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
+  <!-- Back-to-top button -->
+  <a href="#top" class="to-top" id="to-top" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </a>
+
+  <!-- Decorative blooming roses in the background (hidden from screen readers) -->
+  <div class="roses" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <!-- ===== SIDEBAR: identity, clock, search, navigation, social ===== -->
+  <header class="sidebar">
+    <a class="avatar" href="index.html" aria-label="Go to the home page">
+      <span aria-hidden="true">NH</span>
+      <img src="images/profile.jpg" alt="Photo of Nur Insyirah Hanim" onerror="this.remove()">
+    </a>
+    <h1>Nur Insyirah Hanim Binti Khairy</h1>
+    <p class="title">Diploma in Information Management Student, UiTM Segamat</p>
+
+    <!-- Live clock (Malaysia time) -->
+    <div class="mini-clock" aria-label="Current time in Malaysia">
+      <span class="js-time mini-time">--:--:--</span>
+      <span class="js-date mini-date">&nbsp;</span>
+    </div>
+
+    <!-- Search: type a word (e.g. baking, Segamat, coding) to find the right page -->
+    <form class="search" id="search-form" role="search">
+      <label for="search-input" class="sr-only">Search this website</label>
+      <input type="search" id="search-input" placeholder="Search..." autocomplete="off">
+      <button type="submit" aria-label="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+      </button>
+    </form>
+    <p class="search-message" id="search-message" role="status"></p>
+    <ul class="search-results" id="search-results"></ul>
+
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="experience.html" aria-current="page">Experience</a></li>
+        <li><a href="education.html">Education</a></li>
+        <li><a href="skills.html">Skills</a></li>
+        <li><a href="languages.html">Languages</a></li>
+        <li><a href="hobbies.html">Hobbies</a></li>
+        <li><a href="music.html">Music</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="family.html">Family</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+
+    <!-- Social media icons: open your Instagram and TikTok in a new tab -->
+    <ul class="social" aria-label="Social media">
+      <li>
+        <a href="https://www.instagram.com/seiira3" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3"/><path d="M16.5 7.5h.01"/></svg>
+        </a>
+      </li>
+      <li>
+        <a href="https://www.tiktok.com/@impstrsht" target="_blank" rel="noopener" aria-label="TikTok">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 7.917v4.034a9.948 9.948 0 0 1-5-1.951v4.5a6.5 6.5 0 1 1-8-6.326v4.326a2.5 2.5 0 1 0 4 2v-11.5h4.083a6.005 6.005 0 0 0 4.917 4.917z"/></svg>
+        </a>
+      </li>
+    </ul>
+
+    <!-- Dark mode button -->
+    <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+      <span id="theme-label">Dark mode</span>
+    </button>
+  </header>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main id="top">
+    <section id="experience" class="timeline">
+      <h2>Work experience</h2>
+      <article>
+        <h3>Intern at Pejabat Pendidikan Daerah Kota Tinggi</h3>
+        <p class="meta">Kota Tinggi, Johor | 27 July 2026 to 18 September 2026</p>
+        <h4>Key Responsibilities</h4>
+        <ol class="numbered">
+          <li>Received and sorted incoming records and documents.</li>
+          <li>Organised and filed records according to office procedures.</li>
+          <li>Maintained accuracy and confidentiality of official files.</li>
+          <li>Communicated professionally with staff and supervisors.</li>
+          <li>Completed assigned tasks independently and on time.</li>
+        </ol>
+      </article>
+    </section>
+
+    <!-- Map: Pejabat Pendidikan Daerah Kota Tinggi. Opens in Google Maps when "Open in Google Maps" is clicked -->
+    <section id="map-internship">
+      <h2>Where I did my internship</h2>
+      <p>My internship was at Pejabat Pendidikan Daerah Kota Tinggi, in Kota Tinggi, Johor.</p>
+      <div class="map">
+        <iframe src="https://www.google.com/maps?q=Pejabat%20Pendidikan%20Daerah%20Kota%20Tinggi%2C%20Johor&output=embed" title="Map showing Pejabat Pendidikan Daerah Kota Tinggi" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      </div>
+      <p class="watch"><a href="https://www.google.com/maps/search/?api=1&query=Pejabat%20Pendidikan%20Daerah%20Kota%20Tinggi%2C%20Johor" target="_blank" rel="noopener">Open Pejabat Pendidikan Daerah Kota Tinggi in Google Maps</a></p>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Nur Insyirah Hanim Binti Khairy. Built with HTML and CSS for IMD318, UiTM Segamat.</p>
+  </footer>
+
+  <!-- Background music: plays on every page. Use the buttons and the slider to pause or change the volume. The "-" button minimises it to the bottom-right corner -->
+  <audio id="bg-audio" preload="auto"></audio>
+  <div class="music-player" id="music-player" role="region" aria-label="Background music">
+    <!-- Small round button shown when the player is minimised -->
+    <button type="button" class="mp-open" id="mp-open" aria-label="Open music player" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg>
+    </button>
+    <div class="mp-panel">
+      <div class="mp-head">
+        <p class="mp-title" id="mp-title">Music</p>
+        <button type="button" class="mp-min" id="mp-min" aria-label="Minimise music player" aria-expanded="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg>
+        </button>
+      </div>
+      <p class="mp-status" id="mp-status" role="status"></p>
+      <div class="mp-row">
+        <button type="button" class="mp-btn mp-prev" id="mp-prev" aria-label="Previous song">
+          <svg class="icon-prev" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14L8 12zM6 5v14" /></svg>
+        </button>
+        <button type="button" class="mp-btn mp-play" id="mp-play" aria-label="Play music">
+          <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>
+          <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
+        </button>
+        <button type="button" class="mp-btn mp-next" id="mp-next" aria-label="Next song">
+          <svg class="icon-next" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14l10-7zM18 5v14" /></svg>
+        </button>
+        <button type="button" class="mp-btn mp-mute" id="mp-mute" aria-label="Mute" aria-pressed="false">
+          <svg class="icon-vol" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
+          <svg class="icon-mute" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>
+        </button>
+        <input type="range" class="mp-volume" id="mp-volume" min="0" max="100" value="30" aria-label="Volume">
+        <span class="mp-vol-text" id="mp-vol-text">30%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shared script for every page: dark mode, clock, search, progress bar, back-to-top, welcome screen, photo viewer and background music -->
+  <script src="script.js"></script>
+</body>
+</html>
